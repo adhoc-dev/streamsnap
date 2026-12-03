@@ -868,9 +868,18 @@ class WindowManager {
       if (!this.windows.annotationToolbar || this.windows.annotationToolbar.isDestroyed()) {
         return this.stopAnnotationToolbarTopReassertion()
       }
+      // The recording controls (pause, stop...) get the same treatment, and go last so
+      // they stay above the bar: they must answer a click even with a draw tool on.
       try {
         this.windows.annotationToolbar.moveTop()
       } catch (e) {}
+      if (this.windows.floating && !this.windows.floating.isDestroyed()) {
+        try {
+          this.windows.floating.moveTop()
+        } catch (e) {}
+      }
+      // Both can be dragged, so where they sit is refreshed along with the stacking.
+      this.sendAnnotationExclusionRects()
     }, 300)
   }
 
@@ -881,20 +890,31 @@ class WindowManager {
     }
   }
 
-  // Where the toolbar sits inside the overlay, so the overlay can refuse to paint there:
-  // a click that lands on the overlay instead of the button must not scribble over the UI.
-  getAnnotationToolbarRect() {
-    const toolbar = this.windows.annotationToolbar
+  // Where the toolbar and the recording controls sit inside the overlay, so the overlay
+  // can refuse to paint there: a click that lands on the overlay instead of the button
+  // must not scribble over the UI.
+  getAnnotationExclusionRects() {
     const overlay = this.windows.annotationOverlay
-    if (!toolbar || toolbar.isDestroyed() || !overlay || overlay.isDestroyed()) return null
+    if (!overlay || overlay.isDestroyed()) return []
 
+    const rects = []
     try {
-      const t = toolbar.getBounds()
       const o = overlay.getBounds()
-      return { x: t.x - o.x, y: t.y - o.y, width: t.width, height: t.height }
-    } catch (e) {
-      return null
-    }
+      ;[this.windows.annotationToolbar, this.windows.floating].forEach(win => {
+        if (!win || win.isDestroyed()) return
+        const b = win.getBounds()
+        rects.push({ x: b.x - o.x, y: b.y - o.y, width: b.width, height: b.height })
+      })
+    } catch (e) {}
+    return rects
+  }
+
+  sendAnnotationExclusionRects() {
+    const overlay = this.windows.annotationOverlay
+    if (!overlay || overlay.isDestroyed()) return
+    try {
+      overlay.webContents.send('annotation:toolbar-rect', this.getAnnotationExclusionRects())
+    } catch (e) {}
   }
 
   closeAnnotationWindows() {

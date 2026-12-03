@@ -11,6 +11,7 @@ window.KeyboardShortcutsManager = class KeyboardShortcutsManager {
     const stopInput = document.getElementById('stopShortcut')
     const restartInput = document.getElementById('restartShortcut')
     const discardInput = document.getElementById('discardShortcut')
+    const annotateInput = document.getElementById('annotateShortcut')
 
     if (startInput && pauseInput && stopInput && restartInput && discardInput) {
       this.setupShortcutInput(startInput, 'startShortcut')
@@ -18,6 +19,7 @@ window.KeyboardShortcutsManager = class KeyboardShortcutsManager {
       this.setupShortcutInput(stopInput, 'stopShortcut')
       this.setupShortcutInput(restartInput, 'restartShortcut')
       this.setupShortcutInput(discardInput, 'discardShortcut')
+      if (annotateInput) this.setupShortcutInput(annotateInput, 'annotateShortcut')
       this.setupClearButtons()
       this.loadShortcuts()
     }
@@ -151,7 +153,7 @@ window.KeyboardShortcutsManager = class KeyboardShortcutsManager {
   }
 
   setupClearButtons() {
-    ;['startShortcut', 'pauseShortcut', 'stopShortcut', 'restartShortcut', 'discardShortcut'].forEach(settingKey => {
+    ;['startShortcut', 'pauseShortcut', 'stopShortcut', 'restartShortcut', 'discardShortcut', 'annotateShortcut'].forEach(settingKey => {
       const clearBtn = document.getElementById(`clear${settingKey.charAt(0).toUpperCase() + settingKey.slice(1)}`)
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
@@ -169,7 +171,7 @@ window.KeyboardShortcutsManager = class KeyboardShortcutsManager {
     if (this.screenRecorder && this.screenRecorder.settingsManager) {
       const settings = this.screenRecorder.settingsManager.settings
 
-      ;['startShortcut', 'pauseShortcut', 'stopShortcut', 'restartShortcut', 'discardShortcut'].forEach(key => {
+      ;['startShortcut', 'pauseShortcut', 'stopShortcut', 'restartShortcut', 'discardShortcut', 'annotateShortcut'].forEach(key => {
         const input = document.getElementById(key)
         const value = settings[key] || ''
         if (input) {

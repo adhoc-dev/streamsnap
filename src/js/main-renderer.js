@@ -68,6 +68,8 @@ class ScreenRecorder {
         shortcuts.restart = this.settingsManager.settings.restartShortcut
       if (this.settingsManager.settings.discardShortcut && this.settingsManager.settings.discardShortcut.trim())
         shortcuts.discard = this.settingsManager.settings.discardShortcut
+      if (this.settingsManager.settings.annotateShortcut && this.settingsManager.settings.annotateShortcut.trim())
+        shortcuts.annotate = this.settingsManager.settings.annotateShortcut
       window.electronAPI.registerShortcuts(shortcuts)
     }
   }
@@ -189,6 +191,16 @@ class ScreenRecorder {
     })
 
     this.initializeMediaDeviceControls()
+
+    const annotationToolSelect = document.getElementById('defaultAnnotationTool')
+    if (annotationToolSelect && !annotationToolSelect.dataset.bound) {
+      annotationToolSelect.dataset.bound = 'true'
+      annotationToolSelect.value = this.settingsManager.settings.defaultAnnotationTool
+      annotationToolSelect.addEventListener('change', e => {
+        this.settingsManager.settings.defaultAnnotationTool = e.target.value
+        this.settingsManager.saveSettings()
+      })
+    }
   }
 
   async initializeMediaDeviceControls() {

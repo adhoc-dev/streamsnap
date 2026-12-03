@@ -9,9 +9,10 @@ const STROKE_WIDTH = 4
 const MIN_POINT_DISTANCE = 2
 const strokes = []
 let current = null
-// Where the toolbar sits on top of us. A click there belongs to its buttons, so even
-// when it reaches the canvas instead it must not paint over the UI.
-let toolbarRect = null
+// Where the toolbar and the recording controls sit on top of us. A click there belongs
+// to their buttons, so even when it reaches the canvas instead it must not paint over
+// the UI.
+let uiRects = []
 
 function resizeCanvas() {
   const ratio = window.devicePixelRatio || 1
@@ -78,12 +79,8 @@ function pointerPos(e) {
 }
 
 function insideToolbar(p) {
-  if (!toolbarRect) return false
-  return (
-    p.x >= toolbarRect.x &&
-    p.x <= toolbarRect.x + toolbarRect.width &&
-    p.y >= toolbarRect.y &&
-    p.y <= toolbarRect.y + toolbarRect.height
+  return uiRects.some(
+    r => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height
   )
 }
 
@@ -158,8 +155,8 @@ if (window.electronAPI) {
     })
 
   window.electronAPI.onAnnotationToolbarRect &&
-    window.electronAPI.onAnnotationToolbarRect(rect => {
-      toolbarRect = rect
+    window.electronAPI.onAnnotationToolbarRect(rects => {
+      uiRects = Array.isArray(rects) ? rects : rects ? [rects] : []
     })
 }
 

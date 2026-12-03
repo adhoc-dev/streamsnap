@@ -144,6 +144,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   onAnnotationUndo: callback => ipcRenderer.on('annotation:undo', callback),
   onAnnotationClear: callback => ipcRenderer.on('annotation:clear', callback),
   onAnnotationClosed: callback => ipcRenderer.on('annotation:closed', callback),
+  onAnnotationOpened: callback => ipcRenderer.on('annotation:opened', callback),
 
   closeFloating: () => ipcRenderer.invoke('close-floating'),
   moveFloatingWindow: (deltaX, deltaY) => ipcRenderer.invoke('move-floating-window', deltaX, deltaY),

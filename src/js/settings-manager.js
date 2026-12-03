@@ -6,6 +6,8 @@ class SettingsManager {
       stopShortcut: '',
       restartShortcut: '',
       discardShortcut: '',
+      annotateShortcut: '',
+      defaultAnnotationTool: 'arrow',
       recordMicrophone: false,
       recordSystemAudio: false,
       recordWebcam: false,
@@ -64,6 +66,9 @@ class SettingsManager {
     }
     if (typeof this.settings.preferredWebcamId !== 'string' || !this.settings.preferredWebcamId.trim()) {
       this.settings.preferredWebcamId = 'default'
+    }
+    if (!['pen', 'arrow', 'rect', 'circle'].includes(this.settings.defaultAnnotationTool)) {
+      this.settings.defaultAnnotationTool = 'arrow'
     }
     if (![7, 15, 30].includes(Number(this.settings.autoDeleteRecordingsDays))) {
       this.settings.autoDeleteRecordingsDays = 15

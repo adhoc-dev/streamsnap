@@ -109,6 +109,11 @@ function setupEventListeners() {
       window.electronAPI.onAnnotationClosed(() => {
         annotateBtn.classList.remove('active')
       })
+
+    window.electronAPI.onAnnotationOpened &&
+      window.electronAPI.onAnnotationOpened(() => {
+        annotateBtn.classList.add('active')
+      })
   }
 
   if (pauseBtn) {

@@ -361,6 +361,14 @@ class RecordingManager {
         })
       }
 
+      if (this.currentShortcuts.annotate && this.currentShortcuts.annotate.trim()) {
+        globalShortcut.register(this.currentShortcuts.annotate, () => {
+          if (this.isRecording && this.onAnnotateShortcut) {
+            this.onAnnotateShortcut()
+          }
+        })
+      }
+
       if (this.currentShortcuts.discard && this.currentShortcuts.discard.trim()) {
         const discardRegistered = globalShortcut.register(this.currentShortcuts.discard, () => {
           if (this.isRecording) {
@@ -384,6 +392,9 @@ class RecordingManager {
   }
 
   emitShortcutEvent(action) {}
+
+  // Set by AnnotationHandlers: opens or closes the markup bar.
+  onAnnotateShortcut() {}
 
   getRecordingState() {
     return {

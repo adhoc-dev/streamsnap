@@ -46,4 +46,3 @@ document.getElementById('closeBtn').addEventListener('click', () => {
   window.electronAPI.closeAnnotation()
 })
 
-selectTool('pen')
