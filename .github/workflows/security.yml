@@ -27,6 +27,8 @@ jobs:
       - name: npm audit (production deps)
         # moderate: incluye CVEs medios además de alto/crítico
         run: npm audit --audit-level=moderate --omit=dev
+      - name: npm audit (electron, se distribuye con la app)
+        run: node scripts/audit-electron.js
       - name: npm audit (dev deps, informativo)
         # No bloqueante: la cadena brace-expansion/minimatch (GHSA-mh99-v99m-4gvg,
         # DoS en tooling de build) no tiene fix upstream para eslint@8 ni
