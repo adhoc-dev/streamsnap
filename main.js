@@ -41,9 +41,7 @@ class StreamSnapApp {
     app.on('activate', () => this.handleAppActivate())
 
     app.on('web-contents-created', (event, contents) => {
-      contents.on('new-window', (event, navigationUrl) => {
-        event.preventDefault()
-      })
+      contents.setWindowOpenHandler(() => ({ action: 'deny' }))
     })
   }
 
