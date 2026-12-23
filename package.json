@@ -62,7 +62,7 @@
   "contributors": [],
   "license": "MIT",
   "engines": {
-    "node": ">=16.0.0",
+    "node": ">=22.12.0",
     "npm": ">=8.0.0"
   },
   "dependencies": {
@@ -72,7 +72,7 @@
     "keytar": "^7.9.0"
   },
   "devDependencies": {
-    "electron": "^41.0.3",
+    "electron": "^45.8.2",
     "electron-builder": "^26.8.1",
     "eslint": "^8.57.1",
     "playwright-core": "^1.61.0",
@@ -135,7 +135,7 @@
       "darkModeSupport": true,
       "identity": "StreamSnapLocalCert",
       "entitlements": "entitlements.mac.plist",
-      "minimumSystemVersion": "10.13.0"
+      "minimumSystemVersion": "13.0"
     },
     "dmg": {
       "icon": "src/icon.icns",

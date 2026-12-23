@@ -261,6 +261,8 @@ class StorageService {
   async selectFolder() {
     const result = await dialog.showOpenDialog({
       title: 'Select Default Save Folder',
+      // Without it, Electron 43+ always opens in Downloads
+      defaultPath: this.defaultSaveFolder,
       properties: ['openDirectory']
     })
 

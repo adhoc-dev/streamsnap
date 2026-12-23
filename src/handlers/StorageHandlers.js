@@ -132,9 +132,9 @@ class StorageHandlers {
       return { success: true }
     })
 
-    ipcMain.handle('copy-to-clipboard', (event, text) => {
+    ipcMain.handle('copy-to-clipboard', async (event, text) => {
       const { clipboard } = require('electron')
-      clipboard.writeText(text || '')
+      await clipboard.writeText(text || '')
       return { success: true }
     })
 

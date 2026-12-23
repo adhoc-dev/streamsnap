@@ -71,8 +71,8 @@ All cross-process communication uses Electron's `ipcMain`/`ipcRenderer` pattern.
 
 | Layer | Technology |
 |---|---|
-| Runtime | Electron 41.x |
-| Main process | Node.js ≥ 16 |
+| Runtime | Electron 45.x |
+| Main process | Node.js 24.x (bundled with Electron); Node.js ≥ 22.12 to build |
 | Renderer | Vanilla JS + HTML5 |
 | Styling | Tailwind CSS 3.x + per-window CSS |
 | Video processing | FFmpeg via `@ffmpeg-installer/ffmpeg` + `fluent-ffmpeg` |
@@ -105,7 +105,7 @@ All cross-process communication uses Electron's `ipcMain`/`ipcRenderer` pattern.
 
 ### Platform Notes
 - **Linux/Wayland:** PipeWire screen capture enabled via `--enable-features=WebRTCPipeWireCapturer` flag
-- **macOS:** Hardened Runtime disabled for local development; `entitlements.mac.plist` provided for distribution builds; targets macOS 10.13+; builds for `arm64` and `x64`
+- **macOS:** Hardened Runtime disabled for local development; `entitlements.mac.plist` provided for distribution builds; targets macOS 13+; builds for `arm64` and `x64`
 
 ---
 
